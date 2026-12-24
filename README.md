@@ -1,14 +1,19 @@
-# التحديثات
+<div align="center">
 
-<div dir="rtl">
+# App updates
 
-يأخذ التطبيق تحديثاته من هنا تلقائيًا، ولا يلزم تحميل أي شيء يدويًا.
+The app updates itself from here. There is nothing to download by hand.
+
+### Downloads
 
 <!-- downloads -->
-تحميلات الإصدار 1.0.6:
 
-- ويندوز: 5
-- ماك: 2
+| Version | Windows | macOS | Total |
+| :---: | :---: | :---: | :---: |
+| **1.0.6** | 5 | 2 | **7** |
+
 <!-- /downloads -->
+
+<sub>Refreshed about every hour</sub>
 
 </div>

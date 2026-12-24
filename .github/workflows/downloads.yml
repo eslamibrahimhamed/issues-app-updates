@@ -32,10 +32,11 @@ jobs:
           mac=$(count Issues-App-macos.zip)
           {
             echo '<!-- downloads -->'
-            echo "تحميلات الإصدار $version:"
             echo
-            echo "- ويندوز: $windows"
-            echo "- ماك: $mac"
+            echo '| Version | Windows | macOS | Total |'
+            echo '| :---: | :---: | :---: | :---: |'
+            echo "| **$version** | $windows | $mac | **$((windows + mac))** |"
+            echo
             echo '<!-- /downloads -->'
           } > "$RUNNER_TEMP/block.md"
           sed -i -e "/<!-- downloads -->/r $RUNNER_TEMP/block.md" -e '/<!-- downloads -->/,/<!-- \/downloads -->/d' README.md
