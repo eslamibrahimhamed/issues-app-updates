@@ -1,0 +1,46 @@
+name: Download counts
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: downloads
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Write the latest version's counts into the README
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > "$RUNNER_TEMP/release.json"
+          count() { jq -er --arg n "$1" '.assets[] | select(.name == $n) | .download_count' "$RUNNER_TEMP/release.json"; }
+          version=$(jq -er '.tag_name | ltrimstr("v")' "$RUNNER_TEMP/release.json")
+          windows=$(count Issues-App-windows.exe)
+          mac=$(count Issues-App-macos.zip)
+          {
+            echo '<!-- downloads -->'
+            echo "تحميلات الإصدار $version:"
+            echo
+            echo "- ويندوز: $windows"
+            echo "- ماك: $mac"
+            echo '<!-- /downloads -->'
+          } > "$RUNNER_TEMP/block.md"
+          sed -i -e "/<!-- downloads -->/r $RUNNER_TEMP/block.md" -e '/<!-- downloads -->/,/<!-- \/downloads -->/d' README.md
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qam 'Update download counts'
+          git push -q
