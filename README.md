@@ -8,7 +8,9 @@ The app updates itself from here. There is nothing to download by hand.
 
 <!-- devices -->
 
-No devices counted yet
+| Version | Windows | macOS | Total |
+| :---: | :---: | :---: | :---: |
+| **1.0.7** | 2 | 1 | **3** |
 
 <!-- /devices -->
 
