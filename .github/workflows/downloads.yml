@@ -1,4 +1,4 @@
-name: Download counts
+name: Device counts
 
 on:
   schedule:
@@ -20,28 +20,34 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Write the latest version's counts into the README
+      - name: Write how many devices run each version into the README
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > "$RUNNER_TEMP/release.json"
-          count() { jq -er --arg n "$1" '.assets[] | select(.name == $n) | .download_count' "$RUNNER_TEMP/release.json"; }
-          version=$(jq -er '.tag_name | ltrimstr("v")' "$RUNNER_TEMP/release.json")
-          windows=$(count Issues-App-windows.exe)
-          mac=$(count Issues-App-macos.zip)
+          # A device downloads installed-* when it starts on a version and replaced-* when it moves to another.
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          jq -r '
+            def n(name): ([.assets[] | select(.name == name) | .download_count] | first) // 0;
+            def on(os): [n("installed-\(os).txt") - n("replaced-\(os).txt"), 0] | max;
+            .[] | {v: (.tag_name | ltrimstr("v")), w: on("windows"), m: on("macos")} | select(.w + .m > 0)
+            | "| **\(.v)** | \(.w) | \(.m) | **\(.w + .m)** |"' "$RUNNER_TEMP/releases.json" > "$RUNNER_TEMP/rows.md"
           {
-            echo '<!-- downloads -->'
+            echo '<!-- devices -->'
             echo
-            echo '| Version | Windows | macOS | Total |'
-            echo '| :---: | :---: | :---: | :---: |'
-            echo "| **$version** | $windows | $mac | **$((windows + mac))** |"
+            if [ -s "$RUNNER_TEMP/rows.md" ]; then
+              echo '| Version | Windows | macOS | Total |'
+              echo '| :---: | :---: | :---: | :---: |'
+              cat "$RUNNER_TEMP/rows.md"
+            else
+              echo 'No devices counted yet'
+            fi
             echo
-            echo '<!-- /downloads -->'
+            echo '<!-- /devices -->'
           } > "$RUNNER_TEMP/block.md"
-          sed -i -e "/<!-- downloads -->/r $RUNNER_TEMP/block.md" -e '/<!-- downloads -->/,/<!-- \/downloads -->/d' README.md
+          sed -i -e "/<!-- devices -->/r $RUNNER_TEMP/block.md" -e '/<!-- devices -->/,/<!-- \/devices -->/d' README.md
           git diff --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -qam 'Update download counts'
+          git commit -qam 'Update device counts'
           git push -q

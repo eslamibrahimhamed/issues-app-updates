@@ -4,15 +4,13 @@
 
 The app updates itself from here. There is nothing to download by hand.
 
-### Downloads
+### Devices on each version
 
-<!-- downloads -->
+<!-- devices -->
 
-| Version | Windows | macOS | Total |
-| :---: | :---: | :---: | :---: |
-| **1.0.6** | 5 | 2 | **7** |
+No devices counted yet
 
-<!-- /downloads -->
+<!-- /devices -->
 
 <sub>Refreshed about every hour</sub>
 
