@@ -16,6 +16,6 @@ The app updates itself from here. There is nothing to download by hand.
 
 <!-- /devices -->
 
-<sub>Refreshed about every hour</sub>
+<sub>Refreshes by itself</sub>
 
 </div>
