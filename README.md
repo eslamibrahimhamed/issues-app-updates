@@ -10,8 +10,8 @@ The app updates itself from here. There is nothing to download by hand.
 
 | Version | Windows | macOS | Total |
 | :---: | :---: | :---: | :---: |
-| **1.1.5** | 1 | 1 | **2** |
-| **1.1.4** | 1 | 1 | **2** |
+| **1.1.6** | 1 | 2 | **3** |
+| **1.1.4** | 1 | 0 | **1** |
 | **1.0.9** | 2 | 0 | **2** |
 | **1.0.8** | 0 | 1 | **1** |
 
